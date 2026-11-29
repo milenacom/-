@@ -703,3 +703,203 @@ body {
     transition: none;
   }
 }
+
+/* Раздел «Упражнения» в разделе «Помощь» */
+#tab-support .exercises-intro {
+  background: linear-gradient(145deg, #eee9dd 0%, #e8e3d7 100%);
+  border: 1px solid #ded8ca;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin: 12px 0 14px;
+  box-shadow: 0 5px 16px rgba(54, 57, 46, 0.045);
+}
+
+#tab-support .exercises-intro h2 {
+  color: #30372f;
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  letter-spacing: -0.2px;
+}
+
+#tab-support .exercises-intro p {
+  color: #4c5048;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#tab-support .exercises-list {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 18px;
+}
+
+#tab-support .exercise-accordion {
+  background: #fffdf8;
+  border: 1px solid #e1dccf;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 4px 13px rgba(54, 57, 46, 0.055);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+#tab-support .exercise-accordion[open] {
+  background: #fffefa;
+  border-color: #aab39f;
+  box-shadow: 0 6px 18px rgba(54, 57, 46, 0.075);
+}
+
+#tab-support .exercise-accordion summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  grid-template-areas:
+    "number toggle"
+    "title toggle";
+  align-items: center;
+  gap: 7px 12px;
+  min-height: 72px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#tab-support .exercise-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+#tab-support .exercise-accordion summary::marker {
+  content: "";
+}
+
+#tab-support .exercise-number {
+  grid-area: number;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #edf0e8;
+  color: #596451;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+#tab-support .exercise-title {
+  grid-area: title;
+  display: block;
+  color: #30372f;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+#tab-support .exercise-toggle {
+  grid-area: toggle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #edf0e8;
+  color: #58634f;
+  font-size: 0;
+  line-height: 1;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+#tab-support .exercise-toggle::before {
+  content: "+";
+  font-size: 23px;
+  font-weight: 400;
+  transform: translateY(-1px);
+}
+
+#tab-support .exercise-accordion[open] .exercise-toggle {
+  background: #dfe6d8;
+}
+
+#tab-support .exercise-accordion[open] .exercise-toggle::before {
+  content: "−";
+  font-size: 22px;
+}
+
+#tab-support .exercise-accordion summary:focus-visible {
+  outline: 3px solid #7b8575;
+  outline-offset: -4px;
+  border-radius: 16px;
+}
+
+#tab-support .exercise-content {
+  padding: 2px 0 16px;
+  border-top: 1px solid #e9e5da;
+  margin: 0 16px;
+}
+
+#tab-support .exercise-content p {
+  color: #4b5048;
+  font-size: 13px;
+  line-height: 1.62;
+  margin: 12px 0 0;
+}
+
+#tab-support .exercise-content ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+#tab-support .exercise-content li {
+  color: #4b5048;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+#tab-support .exercise-content li:last-child {
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  #tab-support .exercise-accordion summary:hover {
+    background: rgba(237, 240, 232, 0.55);
+  }
+}
+
+@media (max-width: 360px) {
+  #tab-support .exercises-intro {
+    padding: 14px 15px;
+  }
+
+  #tab-support .exercise-accordion summary {
+    padding: 13px;
+    grid-template-columns: minmax(0, 1fr) 34px;
+  }
+
+  #tab-support .exercise-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  #tab-support .exercise-title {
+    font-size: 13px;
+  }
+
+  #tab-support .exercise-content {
+    margin: 0 13px;
+    padding: 2px 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tab-support .exercise-accordion,
+  #tab-support .exercise-toggle {
+    transition: none;
+  }
+}
