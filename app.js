@@ -53,17 +53,47 @@ function showTab(tabId) {
 }
 
 
-// ДНЕВНИК
+// === ДНЕВНИК И ТРЕКЕР НАСТРОЕНИЯ ===
 
 const STORAGE_KEY = 'telo_diary_entries';
+let selectedMood = null;
+
+const supportMessages = [
+  "Мне жаль, что тебе сейчас непросто. Помни: плохие дни бывают, и это не делает тебя слабее. Ты важен — даже сейчас.",
+  "Ты не обязан(а) справляться со всем в одиночку. Сделай глубокий вдох, выпей стакан воды и разреши себе немного отдохнуть.",
+  "Твои чувства имеют значение. Если мысли давят слишком сильно, попробуй сделать упражнение на заземление во вкладке «Помощь рядом».",
+  "Даже самый маленький шаг сегодня — это уже победа. Будь к себе чуть бережнее в этот момент."
+];
+
+// Выбор настроения
+function selectMood(btn) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  selectedMood = {
+    type: btn.dataset.mood,
+    label: btn.dataset.label
+  };
+
+  const supportBox = document.getElementById('mood-support-box');
+  const supportText = document.getElementById('mood-support-text');
+
+  if (selectedMood.type === 'bad' || selectedMood.type === 'sad') {
+    const randomMsg = supportMessages[Math.floor(Math.random() * supportMessages.length)];
+    supportText.textContent = randomMsg;
+    supportBox.style.display = 'block';
+  } else {
+    supportBox.style.display = 'none';
+  }
+}
 
 // Сохранение новой записи
 function addDiaryEntry() {
   const input = document.getElementById('diaryInput');
   const text = input.value.trim();
 
-  if (!text) {
-    alert('Напишите хотя бы пару слов перед сохранением.');
+  if (!text && !selectedMood) {
+    alert('Выберите настроение или напишите пару слов перед сохранением.');
     return;
   }
 
@@ -72,13 +102,21 @@ function addDiaryEntry() {
   const newEntry = {
     id: Date.now(),
     text: text,
+    mood: selectedMood ? selectedMood.label : null,
     timestamp: new Date().toISOString()
   };
 
   entries.unshift(newEntry);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
 
+  // Сброс формы после сохранения
   input.value = '';
+  selectedMood = null;
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  
+  const supportBox = document.getElementById('mood-support-box');
+  if (supportBox) supportBox.style.display = 'none';
+
   renderDiaryEntries();
 }
 
@@ -124,7 +162,7 @@ function renderDiaryEntries() {
   if (entries.length === 0) {
     container.innerHTML = `
       <div class="info-card" style="text-align: center; opacity: 0.7;">
-        <p>В дневнике пока пусто. Сделай первую запись выше!</p>
+        <p>В дневнике пока пусто. Отметь настроение или сделай первую запись выше!</p>
       </div>`;
     return;
   }
@@ -148,13 +186,22 @@ function renderDiaryEntries() {
         minute: '2-digit' 
       });
 
+      const moodHtml = entry.mood 
+        ? `<div class="entry-mood-badge">${escapeHTML(entry.mood)}</div>` 
+        : '';
+
+      const textHtml = entry.text 
+        ? `<p style="white-space: pre-wrap; margin: 0;">${escapeHTML(entry.text)}</p>` 
+        : '';
+
       html += `
         <div class="info-card" style="margin-bottom: 12px; position: relative;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: #888;">
             <span>🕒 ${time}</span>
             <button onclick="deleteDiaryEntry(${entry.id})" style="background: none; border: none; color: #b55; cursor: pointer; font-size: 14px;">Удалить</button>
           </div>
-          <p style="white-space: pre-wrap; margin: 0;">${escapeHTML(entry.text)}</p>
+          ${moodHtml}
+          ${textHtml}
         </div>
       `;
     });
@@ -176,3 +223,136 @@ function escapeHTML(str) {
 
 // Первичная отрисовка при загрузке приложения
 document.addEventListener('DOMContentLoaded', renderDiaryEntries);
+
+// === ОПРОС: «ДАВАЙ ПРОВЕРИМ ТВОИ ОТНОШЕНИЯ С ЕДОЙ» ===
+
+const quizData = [
+  { cat: "1. Эмоциональное состояние", q: "Часто ли ты испытываешь недовольство своим телом или внешностью?" },
+  { cat: "1. Эмоциональное состояние", q: "Сравниваешь ли ты свою внешность с другими людьми?" },
+  { cat: "1. Эмоциональное состояние", q: "Испытываешь ли чувство вины или тревоги после приёма пищи?" },
+  { cat: "1. Эмоциональное состояние", q: "Занимают ли мысли о еде и внешности большую часть твоего времени?" },
+  { cat: "1. Эмоциональное состояние", q: "Боишься ли ты изменений своего тела?" },
+  { cat: "1. Эмоциональное состояние", q: "Зависит ли твоё настроение от того, насколько ты доволен(на) своей внешностью?" },
+  { cat: "1. Эмоциональное состояние", q: "Испытываешь ли ты стыд из-за своих пищевых привычек?" },
+
+  { cat: "2. Пищевое поведение", q: "Случается ли тебе намеренно пропускать приёмы пищи?" },
+  { cat: "2. Пищевое поведение", q: "Избегаешь ли ты определённых продуктов из-за страха перед едой?" },
+  { cat: "2. Пищевое поведение", q: "Испытываешь ли сильную тревогу, если не можешь придерживаться привычного режима питания?" },
+  { cat: "2. Пищевое поведение", q: "Избегаешь ли ты совместных приёмов пищи с друзьями или семьёй?" },
+  { cat: "2. Пищевое поведение", q: "Бывает ли у тебя ощущение потери контроля над питанием?" },
+  { cat: "2. Пищевое поведение", q: "Случается ли скрывать от окружающих свои пищевые привычки?" },
+  { cat: "2. Пищевое поведение", q: "Возникает ли у тебя желание компенсировать съеденное из-за чувства вины?" },
+
+  { cat: "3. Физическое самочувствие", q: "Часто ли ты испытываешь слабость или усталость?" },
+  { cat: "3. Физическое самочувствие", q: "Бывают ли у тебя головокружения?" },
+  { cat: "3. Физическое самочувствие", q: "Часто ли ты мёрзнешь без очевидной причины?" },
+  { cat: "3. Физическое самочувствие", q: "Замечаешь ли ты проблемы с пищеварением?" },
+  { cat: "3. Физическое самочувствие", q: "Стало ли сложнее концентрироваться на учёбе или повседневных делах?" },
+  { cat: "3. Физическое самочувствие", q: "Замечаешь ли ты нарушения сна?" },
+  { cat: "3. Физическое самочувствие", q: "Изменилось ли состояние волос, кожи или ногтей?" },
+  { cat: "3. Физическое самочувствие", q: "Замечаешь ли ты изменения менструального цикла (если применимо)?" },
+
+  { cat: "4. Социальная жизнь", q: "Отказываешься ли ты от встреч с друзьями из-за ситуаций, связанных с едой?" },
+  { cat: "4. Социальная жизнь", q: "Избегаешь ли фотографий из-за недовольства своей внешностью?" },
+  { cat: "4. Социальная жизнь", q: "Замечаешь ли ты, что переживания о еде мешают учёбе, работе или общению?" },
+  { cat: "4. Социальная жизнь", q: "Сложно ли тебе говорить с близкими о своих переживаниях, связанных с питанием?" }
+];
+
+let currentStep = 0;
+let userAnswers = [];
+let lastQuizResult = null;
+
+function startQuiz() {
+  currentStep = 0;
+  userAnswers = [];
+  lastQuizResult = null;
+
+  const saveBtn = document.getElementById('quiz-save-btn');
+  if (saveBtn) {
+    saveBtn.textContent = 'Сохранить в дневник';
+    saveBtn.disabled = false;
+  }
+
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-body').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = quizData[currentStep];
+  document.getElementById('quiz-category').textContent = item.cat;
+  document.getElementById('quiz-counter').textContent = `${currentStep + 1} / ${quizData.length}`;
+  document.getElementById('quiz-question').textContent = `${currentStep + 1}. ${item.q}`;
+
+  const progress = (currentStep / quizData.length) * 100;
+  document.getElementById('quiz-progress-fill').style.width = `${progress}%`;
+
+  document.getElementById('quiz-back-btn').style.visibility = currentStep > 0 ? 'visible' : 'hidden';
+}
+
+function answerQuiz(points) {
+  userAnswers[currentStep] = points;
+  currentStep++;
+
+  if (currentStep < quizData.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderQuestion();
+  }
+}
+
+function showQuizResult() {
+  const totalScore = userAnswers.reduce((sum, val) => sum + val, 0);
+  const titleEl = document.getElementById('quiz-result-title');
+  const textEl = document.getElementById('quiz-result-text');
+
+  let title = '';
+  let text = '';
+
+  if (totalScore >= 27) {
+    title = "Стоит обратить внимание на своё состояние";
+    text = "Некоторые твои ответы могут указывать на сложности в отношениях с едой и собственным телом. Не игнорируй свои переживания. Попробуй поговорить с психологом или другим квалифицированным специалистом.";
+  } else if (totalScore >= 13) {
+    title = "Прислушайся к себе";
+    text = "Возможно, ты иногда сталкиваешься с тревогой или недовольством своим телом. Обращай внимание на своё эмоциональное состояние. Если переживания повторяются или мешают повседневной жизни, стоит обратиться за поддержкой.";
+  } else {
+    title = "Заботься о себе";
+    text = "Спасибо за прохождение опроса! Помни, что отсутствие отмеченных признаков не гарантирует отсутствия РПП. Если тебя что-то беспокоит, ты всегда можешь обратиться за помощью.";
+  }
+
+  lastQuizResult = { title, text };
+  titleEl.textContent = title;
+  textEl.textContent = text;
+
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+}
+
+function saveQuizToDiary() {
+  if (!lastQuizResult) return;
+
+  const diaryText = `📝 Результат опроса «Отношения с едой»:\n${lastQuizResult.title}\n\n${lastQuizResult.text}`;
+  
+  const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  entries.unshift({
+    id: Date.now(),
+    text: diaryText,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  renderDiaryEntries();
+
+  const saveBtn = document.getElementById('quiz-save-btn');
+  if (saveBtn) {
+    saveBtn.textContent = '✓ Сохранено в дневник';
+    saveBtn.disabled = true;
+  }
+}
