@@ -748,14 +748,16 @@ body {
   cursor: pointer;
 }
 
-.quiz-opt-btn,
-#quiz-back-btn {
+.quiz-opt-btn {
   text-align: left;
 }
 
 #quiz-back-btn {
-  width: 100%;
-  margin-top: 8px;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
 }
 
 .mood-btn.selected,
