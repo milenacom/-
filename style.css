@@ -787,6 +787,134 @@ body {
   outline-offset: 2px;
 }
 
+/* Мифы и правда в разделе «Полезное» */
+.myths {
+  margin-top: 20px;
+}
+
+.myths h2 {
+  margin: 0 0 10px;
+  color: #30372f;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.myths-list {
+  display: grid;
+  gap: 8px;
+}
+
+.myth-card {
+  border: 1px solid #ded8ca;
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.myth-card[open] {
+  border-color: #aab39f;
+}
+
+.myth-card summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  color: #30372f;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.myth-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.myth-card summary::marker {
+  content: "";
+}
+
+.myth-label {
+  color: #53604e;
+  font-size: 12px;
+}
+
+.myth-toggle {
+  grid-area: 1 / 2 / span 2 / 3;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #edf0e8;
+  color: #53604e;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.myth-toggle::before {
+  content: "+";
+}
+
+.myth-card[open] .myth-toggle::before {
+  content: "−";
+}
+
+@media (hover: hover) {
+  .myth-card summary:hover {
+    background: #edf0e8;
+  }
+}
+
+.myth-card summary:focus-visible,
+.myths-sources a:focus-visible {
+  outline: 2px solid #53604e;
+  outline-offset: 2px;
+}
+
+.myth-truth {
+  margin: 0 14px;
+  padding: 10px 0 14px;
+  border-top: 1px solid #e9e5da;
+  color: #4b5048;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.myth-truth strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #394735;
+}
+
+.myths-sources {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.myths-sources h3 {
+  margin: 0 0 6px;
+  font-size: inherit;
+}
+
+.myths-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.myths-sources a {
+  color: #4a5448;
+}
+
 /* Телефоны в разделе «Помощь» */
 .support-contacts {
   padding: 16px;
