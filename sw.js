@@ -1,12 +1,12 @@
-const CACHE_NAME = 'telo-rpp-v11';
+const CACHE_NAME = 'telo-rpp-v12';
 const APP_CACHE_PREFIX = 'telo-rpp-';
 const LEGACY_CACHE_NAMES = ['rpp-app-v6'];
 
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=diary-quiz-buttons-1',
-  './app.js',
+  './style.css?v=12',
+  './app.js?v=12',
   './manifest.json',
   './icon.png'
 ];

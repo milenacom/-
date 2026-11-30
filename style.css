@@ -712,6 +712,18 @@ body {
   margin-bottom: 12px;
 }
 
+#diaryEntriesContainer .entry-mood-badge {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+#diaryEntriesContainer .entry-text {
+  margin: 0;
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .quiz-options {
   display: grid;
   gap: 8px;
@@ -736,19 +748,14 @@ body {
   cursor: pointer;
 }
 
-.quiz-opt-btn {
+.quiz-opt-btn,
+#quiz-back-btn {
   text-align: left;
 }
 
-.quiz-opt-btn.muted,
 #quiz-back-btn {
-  border-color: transparent;
-  background: transparent;
-  color: #4a5448;
-}
-
-#quiz-back-btn {
-  margin-top: 6px;
+  width: 100%;
+  margin-top: 8px;
 }
 
 .mood-btn.selected,

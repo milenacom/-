@@ -190,8 +190,8 @@ function renderDiaryEntries() {
         ? `<div class="entry-mood-badge">${escapeHTML(entry.mood)}</div>` 
         : '';
 
-      const textHtml = entry.text 
-        ? `<p style="white-space: pre-wrap; margin: 0;">${escapeHTML(entry.text)}</p>` 
+      const textHtml = entry.text
+        ? `<p class="entry-text">${escapeHTML(entry.text)}</p>`
         : '';
 
       html += `
