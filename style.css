@@ -704,6 +704,80 @@ body {
   }
 }
 
+/* Кнопки дневника и опроса */
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.mood-btn,
+.quiz-opt-btn,
+#quiz-container .btn-accent,
+#quiz-container .btn-secondary,
+#quiz-back-btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c7d0be;
+  border-radius: 12px;
+  background: #edf0e8;
+  color: #394735;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.quiz-opt-btn {
+  text-align: left;
+}
+
+.quiz-opt-btn.muted,
+#quiz-back-btn {
+  border-color: transparent;
+  background: transparent;
+  color: #4a5448;
+}
+
+#quiz-back-btn {
+  margin-top: 6px;
+}
+
+.mood-btn.selected,
+#quiz-container .btn-accent {
+  border-color: #53604e;
+  background: #53604e;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .mood-btn:hover,
+  .quiz-opt-btn:hover,
+  #quiz-container .btn-secondary:hover,
+  #quiz-back-btn:hover {
+    background: #dfe6d8;
+  }
+
+  .mood-btn.selected:hover,
+  #quiz-container .btn-accent:hover {
+    background: #465441;
+  }
+}
+
+.mood-btn:focus-visible,
+#quiz-container button:focus-visible {
+  outline: 2px solid #53604e;
+  outline-offset: 2px;
+}
+
 /* Телефоны в разделе «Помощь» */
 .support-contacts {
   padding: 16px;
