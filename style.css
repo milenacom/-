@@ -704,6 +704,69 @@ body {
   }
 }
 
+/* Телефоны в разделе «Помощь» */
+.support-contacts {
+  padding: 16px;
+  border: 1px solid #ded8ca;
+  border-radius: 20px;
+}
+
+.support-contacts h2 {
+  margin: 0 0 12px;
+  color: #30372f;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.support-contact + .support-contact {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d8d2c4;
+}
+
+.support-contact h3 {
+  color: #30372f;
+  line-height: 1.35;
+}
+
+.support-contact p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.support-contact-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.support-contact-numbers a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border: 1px solid #c7d0be;
+  border-radius: 12px;
+  background: #edf0e8;
+  color: #394735;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.support-contact-numbers a:hover {
+  background: #dfe6d8;
+  text-decoration: underline;
+}
+
+.support-contact-numbers a:focus-visible {
+  outline: 2px solid #53604e;
+  outline-offset: 2px;
+}
+
 /* Раздел «Упражнения» в разделе «Помощь» */
 #tab-support .exercises-intro {
   background: linear-gradient(145deg, #eee9dd 0%, #e8e3d7 100%);
