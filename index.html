@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ТЕЛО — РПП среди молодёжи</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <meta name="theme-color" content="#f4f1ea">
 </head>
 <body>
@@ -127,7 +127,10 @@
           <h3>Давай проверим твои отношения с едой</h3>
           <p>Этот небольшой опрос поможет тебе обратить внимание на свои отношения с едой, собственным телом и эмоциональным состоянием. Отвечай честно — здесь нет правильных или неправильных ответов.</p>
           <p><small style="opacity: 0.75;">* Опрос не является медицинской диагностикой.</small></p>
-          <button class="btn-accent" onclick="startQuiz()" style="margin-top: 12px;">Начать опрос →</button>
+          <div class="quiz-start-action">
+            <button type="button" class="btn-accent" onclick="startQuiz()">Начать опрос →</button>
+            <img class="quiz-start-guide" src="quiz-guide.png" alt="" width="320" height="320">
+          </div>
         </div>
 
         <!-- Экран 2: Вопросы -->

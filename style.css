@@ -733,6 +733,23 @@ body {
   overflow-wrap: anywhere;
 }
 
+.quiz-start-action {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.quiz-start-guide {
+  display: block;
+  flex: none;
+  width: clamp(68px, 22vw, 88px);
+  height: auto;
+  margin-block-end: -10px;
+  margin-inline-start: -4px;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
 .quiz-options {
   display: grid;
   gap: 8px;
