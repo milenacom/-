@@ -1,4 +1,4 @@
-const CACHE_NAME = 'telo-rpp-v18';
+const CACHE_NAME = 'telo-rpp-v19';
 const APP_CACHE_PREFIX = 'telo-rpp-';
 const LEGACY_CACHE_NAMES = ['rpp-app-v6'];
 
