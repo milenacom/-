@@ -1,14 +1,15 @@
-const CACHE_NAME = 'telo-rpp-v14';
+const CACHE_NAME = 'telo-rpp-v15';
 const APP_CACHE_PREFIX = 'telo-rpp-';
 const LEGACY_CACHE_NAMES = ['rpp-app-v6'];
 
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=14',
+  './style.css?v=15',
   './app.js?v=12',
   './manifest.json',
-  './icon.png'
+  './icon.png',
+  './exercise-butterfly.png'
 ];
 
 // Сохраняем основные файлы приложения при установке новой версии.

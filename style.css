@@ -980,12 +980,23 @@ body {
 
 /* Раздел «Упражнения» в разделе «Помощь» */
 #tab-support .exercises-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(64px, 22vw, 96px);
+  align-items: center;
+  gap: 12px;
   background: linear-gradient(145deg, #eee9dd 0%, #e8e3d7 100%);
   border: 1px solid #ded8ca;
   border-radius: 20px;
   padding: 16px 18px;
   margin: 12px 0 14px;
   box-shadow: 0 5px 16px rgba(54, 57, 46, 0.045);
+}
+
+#tab-support .exercises-butterfly {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: -6px;
 }
 
 #tab-support .exercises-intro h2 {
@@ -1000,6 +1011,7 @@ body {
   color: #4c5048;
   font-size: 13px;
   line-height: 1.5;
+  text-wrap: balance;
   margin: 0;
 }
 
