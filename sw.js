@@ -1,11 +1,11 @@
-const CACHE_NAME = 'telo-rpp-v19';
+const CACHE_NAME = 'telo-rpp-v20';
 const APP_CACHE_PREFIX = 'telo-rpp-';
 const LEGACY_CACHE_NAMES = ['rpp-app-v6'];
 
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=18',
+  './style.css?v=19',
   './app.js?v=12',
   './manifest.json',
   './icon.png',

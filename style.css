@@ -7,13 +7,14 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
 .content {
   flex: 1;
-  padding: 10px 14px;
-  padding-bottom: 70px;
+  min-height: 0;
+  padding: 10px 14px 20px;
   max-width: 480px;
   margin: 0 auto;
   width: 100%;
@@ -239,13 +240,11 @@ body {
   line-height: 1.2;
 }
 
-/* Фиксированная нижняя панель навигации */
+/* Нижняя панель навигации */
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  flex-shrink: 0;
   height: 55px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   background: #eae5d9;
   border-top: 1px solid #dcd5c7;
   display: flex;
@@ -488,10 +487,6 @@ body {
 
   .bottom-nav {
     height: 58px;
-  }
-
-  .content {
-    padding-bottom: 76px;
   }
 }
 
